@@ -1,0 +1,115 @@
+<h2>Páciensek</h2>
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#patientModal">
+    Hozzáadás
+</button>
+
+<table class="table table-striped table-info">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Név</th>
+            <th>Születési dátum</th>
+            <th>Személyi azonosító</th>
+            <th>Telefonszám</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(patient of patients; track patient.id){
+            <tr>
+                <td>{{patient.id}}</td>
+                <td>{{patient.name}}</td>
+                <td>{{patient.birthDate}}</td>
+                <td>{{patient.socialNumber}}</td>
+                <td>{{patient.phone}}</td>
+                <td>
+                    <button class="btn btn-secondary me-2" data-bs-toggle="modal" data-bs-target="#editModal" (click)="editPatient(patient)" >Modosítás</button>
+                    <button class="btn btn-danger" (click)="deletePatient(patient.id)">Törlés</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- AddModal -->
+<div class="modal fade" id="patientModal" tabindex="-1" aria-labelledby="patientModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="patientModalLabel">Hozzáadás</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="cancel()"></button>
+      </div>
+      <div class="modal-body">
+
+        <form [formGroup]="patientForm" (ngSubmit)="postPatient()" id="patientForm">
+            
+            <div class="mb-2">
+                <label for="id" class="form-label">Id</label>
+                <input type="text" id="id" formControlName="id" class="form-control" readonly>
+            </div>
+            <div class="mb-2">
+                <label for="name" class="form-label">Név</label>
+                <input type="text" id="name" formControlName="name" class="form-control">
+            </div>
+            <div class="mb-2">
+                <label for="birthDate" class="form-label">Születési dátum</label>
+                <input type="text" id="birthDate" formControlName="birthDate" class="form-control">
+            </div>
+            <div class="mb-2">
+                <label for="socialNumber" class="form-label">Személyi azonosító</label>
+                <input type="text" id="socialNumber" formControlName="socialNumber" class="form-control">
+            </div>
+            <div class="mb-2">
+                <label for="phone" class="form-label">Telefonszám</label>
+                <input type="text" id="phone" formControlName="phone" class="form-control">
+            </div>
+        </form>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cancel()">Bezárás</button>
+        <button type="submit" class="btn btn-primary" data-bs-dismiss="modal" form="patientForm">Mentés</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EditModal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="editModalLabel">Módosítás</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="cancel()"></button>
+      </div>
+      <div class="modal-body">
+
+        <form [formGroup]="patientForm" (ngSubmit)="updatePatient()" id="editPatientForm">
+            <input type="hidden" formControlName="id">
+            <div class="mb-2">
+                <label for="name" class="form-label">Név</label>
+                <input type="text" id="name" formControlName="name" class="form-control">
+            </div>
+            <div class="mb-2">
+                <label for="birthDate" class="form-label">Születési dátum</label>
+                <input type="text" id="birthDate" formControlName="birthDate" class="form-control">
+            </div>
+            <div class="mb-2">
+                <label for="socialNumber" class="form-label">Személyi azonosító</label>
+                <input type="text" id="socialNumber" formControlName="socialNumber" class="form-control">
+            </div>
+            <div class="mb-2">
+                <label for="phone" class="form-label">Telefonszám</label>
+                <input type="text" id="phone" formControlName="phone" class="form-control">
+            </div>
+        </form>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cancel()">Bezárás</button>
+        <button type="submit" class="btn btn-primary" data-bs-dismiss="modal" form="editPatientForm">Módosít</button>
+      </div>
+    </div>
+  </div>
+</div>
